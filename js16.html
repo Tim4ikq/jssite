@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <canvas id="myCanvas" width="500" height="500"></canvas>
+    <script>
+
+let canvas = document.getElementById("myCanvas");
+let cxt = canvas.getContext("2d");         
+/*                                            
+cxt.beginPath();                           
+cxt.moveTo(50, 50);                        
+cxt.lineTo(500, 50);                       
+cxt.lineWidth = 15;        
+cxt.strokeStyle = "#ff0000";  
+cxt.lineCap = "butt";                      
+cxt.stroke();                              
+                                                
+cxt.beginPath();                           
+cxt.moveTo(50, 100);                       
+cxt.lineTo(500, 100);                      
+cxt.lineWidth = 15;                        
+cxt.strokeStyle = "#00ff00";               
+cxt.lineCap = "round";                     
+cxt.stroke();                              
+                                                
+cxt.beginPath();                           
+cxt.moveTo(50, 150);                       
+cxt.lineTo(500, 150);                      
+cxt.lineWidth = 15;                        
+cxt.strokeStyle = "#0000ff";               
+cxt.lineCap = "square";                    
+cxt.stroke();
+
+cxt.beginPath();
+cxt.moveTo(75,50);
+cxt.lineTo(100,75);
+cxt.lineTo(100,25);
+cxt.fill();
+
+cxt.beginPath();
+cxt.moveTo(250,250);
+cxt.lineTo(75,100);
+cxt.lineTo(75,400);
+cxt.fillStyle="red";
+cxt.fill();
+
+let x = canvas.width / 2;
+let y = canvas.height / 2;
+let radius = 75;
+let startAngle = 1.9 * Math.PI;
+let endAngle = 1.1 * Math.PI;
+let counterClockwise = false;
+
+cxt.beginPath();
+cxt.arc(x, y, radius, startAngle, endAngle, counterClockwise);
+cxt.lineWidth = 15;
+cxt.strokeStyle = "black";
+cxt.stroke();
+
+for (let i = 0; i < 100; i++) {
+let radius = 8 + Math.random() * 18;
+let x = Math.random() * (canvas.width - radius * 2) + radius;
+let y = Math.random() * (canvas.height - radius * 2) + radius;
+cxt.beginPath();
+cxt.arc(x, y, radius, 0, Math.PI * 2);
+cxt.fillStyle = "rgba(52, 152, 219, 0.75)";
+cxt.fill();
+}
+
+let context = canvas.getContext("2d");
+context.beginPath();
+context.moveTo(188, 150);
+context.quadraticCurveTo(288, 0, 388, 150);
+context.lineWidth = 10;
+context.strokeStyle = "black";
+context.stroke();
+*/
+canvas = document.getElementById("myCanvas");
+cxt = canvas.getContext("2d");
+cxt.fillStyle = "#f0f8ff";
+cxt.fillRect(0, 0, canvas.width, canvas.height);
+
+cxt.beginPath();
+cxt.arc(250, 250, 100, 0, Math.PI*2);
+cxt.fillStyle = "#FFD700";
+cxt.fill();
+
+cxt.beginPath();
+cxt.arc(210, 220, 20, 0, Math.PI*2);
+cxt.fillStyle = "white";
+cxt.fill();
+
+cxt.beginPath();
+cxt.arc(210, 220, 10, 0, Math.PI*2);
+cxt.fillStyle = "black";
+cxt.fill();
+
+cxt.beginPath();
+cxt.arc(290, 220, 20, 0, Math.PI*2);
+cxt.fillStyle = "white";
+cxt.fill();
+
+cxt.beginPath();
+cxt.arc(290, 220, 10, 0, Math.PI*2);
+cxt.fillStyle = "black";
+cxt.fill();
+
+cxt.beginPath();
+cxt.arc(250, 270, 60, 0, Math.PI);
+cxt.lineWidth = 5;
+cxt.strokeStyle = "black";
+cxt.stroke();
+</script>
+</body>
+</html>

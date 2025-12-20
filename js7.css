@@ -1,0 +1,18 @@
+body {
+    background-color: #f0f8ff; /* фон сторінки */
+    font-family: Arial, sans-serif;
+}
+
+.greeting {
+    font-weight: bold;
+    font-size: 24px;
+    color: darkblue;
+    background-color: #d1ecf1;
+    padding: 10px;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 5px 0;
+    text-align: left;
+   font-family: Tahoma, sans-serif; background-color: #fff3cd; 
+}
+

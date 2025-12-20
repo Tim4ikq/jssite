@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+input[type="number"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+white-space: pre-line;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+<h2>Вгадай число</h2>
+<input type="number" id="guessInput" placeholder="Введіть число від 0 до 100">
+<button onclick="checkGuess()">Перевірити</button>
+<div id="guessResult" class="result"></div>
+</div>
+
+<script>
+/* let min = +prompt("min?", "");
+ let max = +prompt("max?", "");
+for (let count = min; count <= max; count++)
+ { if (count % 2 == 0) { document.writeln(count); 
+}
+  } 
+let min = +prompt("min?", "");
+let max = +prompt("max?", "");
+let sum = 0;
+for (let count = min;
+count <= max; count++)
+{ sum += count;
+} alert(sum); 
+let countTimes = +prompt("Скільки разів привітати?", "");
+ let classes = ["greeting"] for (let count = 0;count < countTimes; count++) { let p = document.createElement("p"); p.className = classes[count % classes.length]; p.textContent = (count + 1) + ". Слава Україні!"; document.body.appendChild(p); } 
+while (true) { let value = prompt('Введіть число більше 100', ''); if (value == null) { alert('Допобачення!'); break; } value = +value; if (value <= 100 || isNaN(value)) { alert('Число повинно бути більше 100. Спробуйте ще раз.'); } else { alert('Все правильно!'); break; } } */
+
+let hiddenNumber = 32;
+function checkGuess() {
+let guess = Number(document.getElementById("guessInput").value);
+let resultDiv = document.getElementById("guessResult");
+if (isNaN(guess)) {
+resultDiv.textContent = "Введіть число!";
+resultDiv.style.color = "red";
+return;
+}
+if (guess < 0 || guess > 100) {
+resultDiv.textContent = "Помилка. Введіть число від 0 до 100.";
+resultDiv.style.color = "red";
+return;
+}
+if (guess > hiddenNumber) {
+resultDiv.textContent = "Загадане число менше ⬇️";
+resultDiv.style.color = "#ff8800";
+} else if (guess < hiddenNumber) {
+resultDiv.textContent = "Загадане число більше ⬆️";
+resultDiv.style.color = "#0066ff";
+} else {
+resultDiv.textContent = "Вітаю! Ви вгадали 🎉";
+resultDiv.style.color = "green";
+}
+}
+</script>
+</body>
+</html>

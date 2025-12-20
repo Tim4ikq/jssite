@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 350px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+h2 {
+margin-bottom: 20px;
+color: #333;
+}
+input[type="text"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+<h2>Виберіть болід</h2>
+<input type="text" id="carInput" placeholder="ferrari, mercedes, red bull, mclaren, aston martin">
+<button onclick="checkCar()">Перевірити</button>
+<div id="carResult" class="result"></div>
+</div>
+<script>
+     /*
+    let countX = prompt('Введіть число від 5 до 10',);
+switch (Number(countX)) {
+  case 5:
+    alert(5);
+    break;
+  case 6:
+    alert(6);
+    break;
+  case 10:
+    alert(10);
+    break;
+  case 7:
+  case 8:
+  case 9:
+    alert('8 або 7 або 9');
+    break;
+  default:
+    alert('Помилка: введіть число від 5 до 10');
+}
+
+
+let mark = prompt('Введіть оцінку від 1 до 12', '');
+mark = Number(mark);
+
+switch (mark) {
+case 1:
+case 2:
+case 3:
+ alert('Погано');
+break;
+
+case 4:
+case 5:
+case 6:
+alert('Непогано');
+break;
+
+case 7:
+case 8:
+case 9:
+alert('Середньо');
+break;
+
+case 10:
+case 11:
+case 12:
+alert('Відмінно');
+break;
+
+default:
+   alert('Помилка: введіть оцінку від 1 до 12');
+}
+ 
+
+let month = prompt('Введіть номер місяця від 1 до 12',);
+month = Number(month);
+
+switch (month) {
+case 12:
+case 1:
+case 2:
+alert('Ти народився взимку');
+break;
+
+case 3:
+case 4:
+case 5:
+alert('Ти народився навесні');
+break;
+
+case 6:
+case 7:
+case 8:
+alert('Ти народився влітку');
+break;
+
+case 9:
+case 10:
+case 11:
+alert('Ти народився восени');
+break;
+
+default:
+alert('Помилка: введіть число від 1 до 12');
+}
+*/
+</script>
+<script>
+  
+function checkCar() {
+let car = document.getElementById("carInput").value.toLowerCase();
+let resultDiv = document.getElementById("carResult");
+switch (car) {
+case 'ferrari':
+resultDiv.textContent = 'Ferrari SF-24 — болід Скудерії з потужним двигуном та стабільною аеродинамікою.';
+resultDiv.style.color = "#0066ff";
+break;
+case 'mercedes':
+resultDiv.textContent = 'Mercedes W15 — машина з інноваційною підвіскою та високою ефективністю на швидких трасах.';
+resultDiv.style.color = "#0066ff";
+break;
+case 'red bull':
+resultDiv.textContent = 'Red Bull RB20 — один із найшвидших болідів сезону, відомий домінуванням та стабільністю.';
+resultDiv.style.color = "#0066ff";
+break;
+case 'mclaren':
+resultDiv.textContent = 'McLaren MCL38 — болід з чудовим балансом, який став конкурентним у другій половині сезону.';
+resultDiv.style.color = "#0066ff";
+break;
+case 'aston martin':
+resultDiv.textContent = 'Aston Martin AMR24 — машина з сильною аеродинамікою, особливо ефективна на середньошвидкісних трасах.';
+resultDiv.style.color = "#0066ff";
+break;
+default:
+resultDiv.textContent = 'Такого боліда немає в довіднику.';
+resultDiv.style.color = "red";
+break;
+}
+}
+</script>
+</body>
+</html>

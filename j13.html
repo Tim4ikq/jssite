@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#f0f4f8,#d9e2ec);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding:40px;
+min-height:100vh;
+}
+.form-box{
+background:#ffffffee;
+padding:30px 40px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+width:450px;
+text-align:center;
+margin-bottom:25px;
+}
+input,select{
+width:90%;
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+border:2px solid #ccc;
+font-size:16px;
+}
+button{
+background:#7f8cfa;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+margin:8px;
+transition:.3s;
+}
+button:hover{
+background:#5d6efc;
+}
+.result{
+margin-top:15px;
+white-space:pre-line;
+font-size:17px;
+font-weight:bold;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+td{
+border:1px solid #ccc;
+padding:7px;
+text-align:center;
+background:#f7f8ff;
+}
+</style>
+</head>
+<body>
+<div id="selectBox" class="form-box">
+<h2>Оберіть задачу</h2>
+<select id="taskSelector">
+<option value="" disabled selected>-- Оберіть задачу --</option>
+<option value="sum">Сума цифр</option>
+<option value="unicode">Символи Unicode</option>
+<option value="table">Таблиця множення</option>
+</select>
+<button onclick="startTask()">Продовжити</button>
+</div>
+<div id="task_sum" class="form-box" style="display:none;">
+<h2>Сума цифр числа</h2>
+<input id="num" type="number" placeholder="Введіть число...">
+<button onclick="calcSum()">Обчислити</button>
+<div id="resSum" class="result"></div>
+</div>
+<div id="task_unicode" class="form-box" style="display:none;">
+<h2>Символи Unicode</h2>
+<input id="min" type="number" placeholder="Початок діапазону">
+<input id="max" type="number" placeholder="Кінець діапазону">
+<button onclick="showSymbols()">Показати</button>
+<button onclick="clearSymbols()">Очистити</button>
+<div id="resUnicode" class="result"></div>
+</div>
+<div id="task_table" class="form-box" style="display:none;">
+<h2>Таблиця множення 1–10</h2>
+<button onclick="showTable()">Показати</button>
+<button onclick="clearTable()">Очистити</button>
+<div id="resTable" class="result"></div>
+</div>
+<script>
+function startTask(){
+let val=document.getElementById("taskSelector").value;
+if(!val)return;
+document.getElementById("selectBox").style.display="none";
+document.getElementById("task_sum").style.display="none";
+document.getElementById("task_unicode").style.display="none";
+document.getElementById("task_table").style.display="none";
+document.getElementById("task_"+val).style.display="block";
+}
+function calcSum(){
+let number=document.getElementById("num").value.trim();
+if(number===""){
+document.getElementById("resSum").innerText="⚠️ Введіть число!";
+return;
+}
+let sum=0,even=0,odd=0;
+for(let i=0;i<number.length;i++){
+let d=+number[i];
+sum+=d;
+d%2===0?even++:odd++;
+}
+document.getElementById("resSum").innerText=`Сума цифр: ${sum}
+Парних: ${even}
+Непарних: ${odd}`;
+}
+function showSymbols(){
+const min=+document.getElementById("min").value;
+const max=+document.getElementById("max").value;
+const out=document.getElementById("resUnicode");
+out.innerHTML="";
+if(isNaN(min)||isNaN(max)||min>max){
+out.innerText="⚠️ Некоректний діапазон!";
+return;
+}
+let txt="";
+for(let i=min;i<=max;i++)txt+=`&#${i}; `;
+out.innerHTML=txt;
+}
+function clearSymbols(){
+document.getElementById("min").value="";
+document.getElementById("max").value="";
+document.getElementById("resUnicode").innerHTML="";
+}
+function showTable(){
+let html="<table>";
+for(let i=1;i<=10;i++){
+html+="<tr>";
+for(let j=1;j<=10;j++)html+=`<td>${i*j}</td>`;
+html+="</tr>";
+}
+html+="</table>";
+document.getElementById("resTable").innerHTML=html;
+}
+function clearTable(){
+document.getElementById("resTable").innerHTML="";
+}
+</script>
+</body>
+</html>

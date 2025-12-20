@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Document</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f4f6ff, #d9e2ec);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100vh;
+}
+.form-container {
+background: #fff;
+padding: 30px 40px;
+border-radius: 16px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+text-align: center;
+width: 350px;
+}
+input, select, button {
+font-size: 18px;
+padding: 10px;
+border-radius: 10px;
+border: 2px solid #ccc;
+margin: 8px 0;
+width: 80%;
+}
+button {
+background-color: #7f8cfa;
+color: white;
+border: none;
+cursor: pointer;
+}
+button:hover { background-color: #5d6efc; }
+.result {
+margin-top: 15px;
+font-size: 20px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Пошук букви</h2>
+<select id="lang">
+<option value="uk">Український</option>
+<option value="en">Англійський</option>
+</select><br>
+<input id="letter" type="text" maxlength="1" placeholder="Введіть букву..."><br>
+<button onclick="checkLetter()">Перевірити</button>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+const uk = ["а","б","в","г","ґ","д","е","є","ж","з","и","і","ї","й","к","л","м","н",
+"о","п","р","с","т","у","ф","х","ц","ч","ш","щ","ь","ю","я"];
+const en = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o",
+ "p","q","r","s","t","u","v","w","x","y","z"];
+
+function checkLetter() {
+const lang = document.getElementById("lang").value;
+const letter = document.getElementById("letter").value.toLowerCase();
+const res = document.getElementById("result");
+const alphabet = lang === "uk" ? uk : en;
+let index = -1;
+for (let i = 0; i < alphabet.length; i++) {
+if (alphabet[i] === letter) { index = i + 1; break; }
+}
+if (!letter) {
+res.textContent = "⚠️ Введіть букву!";
+} else if (index === -1) {
+res.textContent = "❌ Такої букви немає в алфавіті.";
+ } else {
+res.textContent = `✅ Буква '${letter}' — ${index}-а в ${lang==='uk'?'українському':'англійському'} алфавіті.`;
+  }
+}
+</script>
+</body>
+</html>

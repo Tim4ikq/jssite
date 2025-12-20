@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+input[type="number"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+white-space: pre-line;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Генератор випадкових чисел</h2>
+<input type="number" id="num1" placeholder="Введіть перше число (0-99)">
+<input type="number" id="num2" placeholder="Введіть друге число (0-99)">
+<button onclick="generateNumbers()">Обчислити</button>
+<div class="result" id="result"></div>
+</div>
+<script>
+/*
+let x = prompt("Введіть будь-яке число:");
+
+while (isNaN(x) || x === "") {
+  alert("Це не число: " + x);
+  x = prompt("Введіть будь-яке число:");
+}
+
+alert("Ви ввели число: " + x);
+*/
+</script>
+<script>
+    /*
+let x, y;
+
+do {
+  x = prompt("Введіть перше число: (від 0 до 1)");
+} while (isNaN(x) || y === "");
+
+do {
+  y = prompt("Введіть друге число (від 0 до 1):");
+} while (isNaN(y) || y === "");
+
+alert("Сума чисел: " + (parseFloat(x) + parseFloat(y)));
+*/
+</script>
+<script>
+/*
+let min = +prompt("Вкажи нижню межу діапазону", 0);
+let max = +prompt("Вкажи верхню межу діапазону", 100);
+if (min === null) {
+    alert("До побачення!");
+} else {
+    min = +min;
+}
+let secret;
+do{
+ secret = +prompt("Загадай число між " + min + " та " + max);
+} while (isNaN(secret) || secret < min || secret > max);
+
+
+let guess;
+do {
+guess = +prompt("Вгадай число між " + min + " та " + max);
+if (guess < secret) {
+ alert("Загадане число більше!");
+} else if (guess > secret) {
+alert("Загадане число менше!");
+} else {
+ alert("Вітаю! Ви вгадали число: " + secret);
+}
+} while (guess !== secret);
+*/
+</script>
+<script>
+function generateNumbers() {
+let a = parseInt(document.getElementById("num1").value);
+let b = parseInt(document.getElementById("num2").value);
+let resultDiv = document.getElementById("result");
+resultDiv.innerHTML = "";
+if(isNaN(a) || isNaN(b)){
+resultDiv.innerHTML = "Будь ласка, введіть обидва числа!";
+return;
+}
+let min = Math.min(a,b);
+let max = Math.max(a,b);
+let n1 = Math.floor(Math.random() * (max - min - 1)) + min + 1;
+let n2 = Math.floor(Math.random() * (max - min - 1)) + min + 1;
+let n3 = Math.floor(Math.random() * (max - min - 1)) + min + 1;
+resultDiv.innerHTML = `Перше число: ${a}\nДруге число: ${b}\nТри випадкові числа всередині інтервалу (${min}, ${max}): ${n1}, ${n2}, ${n3}`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#f0f4f8,#d9e2ec);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding:40px;
+min-height:100vh;
+}
+.form-box{
+background:#ffffffee;
+padding:30px 40px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+width:450px;
+text-align:center;
+margin-bottom:25px;
+}
+input,select{
+width:90%;
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+border:2px solid #ccc;
+font-size:16px;
+}
+button{
+background:#7f8cfa;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+margin:8px;
+transition:.3s;
+}
+button:hover{
+background:#5d6efc;
+}
+#numbersBox{
+font-size:40px;
+color:#3b82f6;
+margin-top:20px;
+word-wrap:break-word;
+}
+#train{
+position:fixed;
+left:0;
+top:50%;
+transform:translateY(-50%);
+width:320px; 
+pointer-events:none;
+}
+</style>
+</head>
+<body>
+<div class="form-box" id="selectBox">
+<h2>Оберіть завдання</h2>
+<select id="taskSelector">
+<option value="" disabled selected>-- Оберіть завдання --</option>
+<option value="numbers">🔢 Чарівні числа</option>
+<option value="train">🚆Потяг</option>
+</select>
+<button onclick="startTask()">Продовжити</button>
+</div>
+
+<div class="form-box" id="numbersTask" style="display:none;">
+<h2>🔢 Чарівні числа</h2>
+<div id="numbersBox"></div>
+<button onclick="goBack()">Назад</button>
+</div>
+
+<div class="form-box" id="trainTask" style="display:none;">
+<h2>🚆 Потяг</h2>
+<img id="train" src="BK3y.gif">
+<br>
+<button onclick="goBack()">Назад</button>
+</div>
+<script>
+let intervalNumbers;
+let i=1;
+function startTask(){
+let task=document.getElementById("taskSelector").value;
+document.getElementById("selectBox").style.display="none";
+if(task==="numbers"){
+document.getElementById("numbersTask").style.display="block";
+i=1;
+intervalNumbers=setInterval(()=>{
+document.getElementById("numbersBox").innerHTML+=i+" ";
+i++;
+},400);
+}
+if(task==="train"){
+document.getElementById("trainTask").style.display="block";
+startTrain();
+}
+}
+function goBack(){
+clearInterval(intervalNumbers);
+stopTrain();
+document.getElementById("numbersTask").style.display="none";
+document.getElementById("trainTask").style.display="none";
+document.getElementById("selectBox").style.display="block";
+document.getElementById("numbersBox").innerHTML="";
+}
+let train=document.getElementById("train");
+let trainTimer;
+let x;
+function startTrain(){
+clearInterval(trainTimer);
+const trainWidth=train.offsetWidth;
+const screenWidth=window.innerWidth;
+x=-trainWidth;
+train.style.left=x+"px";
+trainTimer=setInterval(()=>{
+x+=4;
+train.style.left=x+"px";
+if(x>=screenWidth){
+x=-trainWidth;
+}
+},20);
+}
+function stopTrain(){
+clearInterval(trainTimer);
+train.style.left="-9999px";
+}
+</script>
+</body>
+</html>

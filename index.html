@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт Тимура</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+font-family:'Roboto',sans-serif;
+background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+color:#333;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+padding-bottom:40px;
+}
+header{text-align:center;margin-top:40px;}
+header img{
+width:100%;
+max-width:500px;
+height:auto;
+border:none;
+border-radius:0;
+object-fit:cover;
+}
+header h1{
+font-size:3rem;
+margin:20px 0 15px;
+color:#1e3c72;
+text-shadow:1px 1px 3px rgba(0,0,0,0.2);
+}
+.lang-buttons{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:15px;
+}
+.lang-buttons button{
+padding:10px 20px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:1rem;
+font-weight:bold;
+transition:0.3s;
+}
+.lang-buttons button:hover{
+background:#00aaff;
+transform:scale(1.05);
+}
+main{
+max-width:1000px;
+width:90%;
+text-align:center;
+padding:30px 20px;
+font-size:1.2rem;
+line-height:1.8;
+background:rgba(255,255,255,0.7);
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+h2{
+margin-bottom:20px;
+color:#1e3c72;
+font-size:2rem;
+text-shadow:1px 1px 2px rgba(0,0,0,0.2);
+}
+.works-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+.work-item{
+width:250px;
+background:#fff;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+height:300px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+.work-item:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,0.2);}
+.work-item img{width:100%;height:150px;object-fit:cover;}
+.work-item p{padding:10px;font-size:1rem;display:flex;align-items:center;justify-content:center;text-align:center;}
+footer{
+margin-top:40px;
+padding:20px;
+text-align:center;
+}
+footer p{margin-bottom:10px;font-size:1.1rem;}
+footer a{color:#1e3c72;margin:0 15px;font-size:2rem;transition:0.3s;}
+footer a:hover{color:#00f2fe;transform:scale(1.2);}
+</style>
+</head>
+<body>
+<header>
+<img src="photo_2025-12-09_18-56-37.jpg" alt="Фото Тимура">
+<h1 data-translate="title">Сайт Тимура</h1>
+<div class="lang-buttons">
+<button onclick="setLang('uk')">Українська</button>
+<button onclick="setLang('en')">English</button>
+</div>
+</header>
+<main>
+<h2 data-translate="aboutTitle">Про мене</h2>
+<p data-translate="aboutText">
+Привіт! Мене звати Тимур, мені 13 років, і я живу в чудовому місті Одеса. Я люблю розвиватися та дізнаватися щось нове. З дитинства займаюся спортом, особливо футболом — він вчить мене командній роботі, силі та витривалості.
+Раніше я вивчав Scratch і вебдизайн, а зараз почав вчити JavaScript, щоб створювати справжні сайти та розуміти, як працює програмування. Також я активно вивчаю англійську мову, бо вона відкриває багато можливостей.
+У вільний час люблю гуляти з друзями, відкривати нове та ставити перед собою цілі. Я вірю, що кожен день може зробити мене кращим!
+</p>
+
+<h2 data-translate="worksTitle">Мої роботи</h2>
+<div class="works-container">
+<div class="work-item">
+<a href="js1.html"><img src="завантаження.png"></a>
+<p data-translate="lesson1">Урок 1</p>
+</div>
+<div class="work-item">
+<a href="js2.html"><img src="завантаження.png"></a>
+<p data-translate="lesson2">Урок 2</p>
+</div>
+<div class="work-item">
+<a href="triangle3.html"><img src="завантаження.png"></a>
+<p data-translate="lesson3">Урок 3</p>
+</div>
+<div class="work-item">
+<a href="js4.html"><img src="завантаження.png"></a>
+<p data-translate="lesson4">Урок 4</p>
+</div>
+<div class="work-item">
+<a href="js5.html"><img src="завантаження.png"></a>
+<p data-translate="lesson5">Урок 5</p>
+</div>
+<div class="work-item">
+<a href="js6.html"><img src="завантаження.png"></a>
+<p data-translate="lesson6">Урок 6</p>
+</div>
+<div class="work-item">
+<a href="js7.html"><img src="завантаження.png"></a>
+<p data-translate="lesson7">Урок 7</p>
+</div>
+<div class="work-item">
+<a href="js8.html"><img src="завантаження.png"></a>
+<p data-translate="lesson8">Урок 8</p>
+</div>
+<div class="work-item">
+<a href="js9.html"><img src="завантаження.png"></a>
+<p data-translate="lesson9">Урок 9</p>
+</div>
+<div class="work-item">
+<a href="j10.html"><img src="завантаження.png"></a>
+<p data-translate="lesson10">Урок 10</p>
+</div>
+<div class="work-item">
+<a href="js11.html"><img src="завантаження.png"></a>
+<p data-translate="lesson11">Урок 11</p>
+</div>
+<div class="work-item">
+<a href="j12.html"><img src="завантаження.png"></a>
+<p data-translate="lesson12">Урок 12</p>
+</div>
+<div class="work-item">
+<a href="j13.html"><img src="завантаження.png"></a>
+<p data-translate="lesson13">Урок 13</p>
+</div>
+<div class="work-item">
+<a href="js14.html"><img src="завантаження.png"></a>
+<p data-translate="lesson14">Урок 14</p>
+</div>
+<div class="work-item">
+<a href="js15.html"><img src="html-canvas.webp"></a>
+<p data-translate="lesson15">Урок 15</p>
+</div>
+<div class="work-item">
+<a href="js16.html"><img src="html-canvas.webp"></a>
+<p data-translate="lesson16">Урок 16</p>
+</div>
+<div class="work-item">
+<a href="js17.html"><img src="завантаження.png"></a>
+<p data-translate="lesson17">Урок 17</p>
+</div>
+</div>
+<p style="margin-top:30px;font-style:italic;color:#1e3c72;">
+Створено з натхненням та бажанням розвиватися • 04.11.2025 - 21.12.2025
+</p>
+</main>
+<footer>
+<p data-translate="socials">Мої соцмережі:</p>
+<a href="https://www.instagram.com/timur_kaq/"><i class="fab fa-instagram"></i></a>
+<a href="https://www.facebook.com/share/16HsNEz3PV/"><i class="fab fa-facebook"></i></a>
+<a href="mailto:tumur.2gogogo@gmail.com"><i class="fas fa-envelope"></i></a>
+</footer>
+<script>
+const langData = {
+uk: {
+title: "Сайт Тимура",
+aboutTitle: "Про мене",
+aboutText: `Привіт! Мене звати Тимур, мені 13 років, і я живу в чудовому місті Одеса. Я люблю розвиватися та дізнаватися щось нове. З дитинства займаюся спортом, особливо футболом — він вчить мене командній роботі, силі та витривалості.
+Раніше я вивчав Scratch і вебдизайн, а зараз вивчаю JavaScript, щоб створювати справжні сайти та розуміти, як працює програмування. Також я активно вивчаю англійську мову, бо вона відкриває багато можливостей.
+У вільний час люблю гуляти з друзями, відкривати нове та ставити перед собою цілі. Я вірю, що кожен день може зробити мене кращим!`,
+worksTitle: "Мої роботи",
+socials: "Мої соцмережі:",
+lesson1: "Урок 1",
+lesson2: "Урок 2",
+lesson3: "Урок 3",
+lesson4: "Урок 4",
+lesson5: "Урок 5",
+lesson6: "Урок 6",
+lesson7: "Урок 7",
+lesson8: "Урок 8",
+lesson9: "Урок 9",
+lesson10: "Урок 10",
+lesson11: "Урок 11",
+lesson12: "Урок 12",
+lesson13: "Урок 13",
+lesson14: "Урок 14",
+lesson15: "Урок 15",
+lesson16: "Урок 16",
+lesson17: "Урок 17"
+  },
+en: {
+title: "Tymur's Website",
+aboutTitle: "About Me",
+aboutText: `Hi! My name is Tymur, I'm 13 years old, and I live in the wonderful city of Odesa. I love learning new things and developing myself. Since childhood, I have been doing sports, especially football — it teaches me teamwork, strength, and endurance.
+Previously, I studied Scratch and web design, and now I learning JavaScript to create real websites and understand how programming works. I am also actively studying English because it opens many opportunities.
+In my free time, I enjoy hanging out with friends, discovering new things, and setting goals for myself. I believe that every day can make me better!`,
+worksTitle: "My Works",
+socials: "My Social Networks:",
+lesson1: "Lesson 1",
+lesson2: "Lesson 2",
+lesson3: "Lesson 3",
+lesson4: "Lesson 4",
+lesson5: "Lesson 5",
+lesson6: "Lesson 6",
+lesson7: "Lesson 7",
+lesson8: "Lesson 8",
+lesson9: "Lesson 9",
+lesson10: "Lesson 10",
+lesson11: "Lesson 11",
+lesson12: "Lesson 12",
+lesson13: "Lesson 13",
+lesson14: "Lesson 14",
+lesson15: "Lesson 15",
+lesson16: "Lesson 16",
+lesson17: "Lesson 17"
+ }
+};
+function setLang(lang){
+document.querySelectorAll("[data-translate]").forEach(el=>{
+let key=el.getAttribute("data-translate");
+el.textContent=langData[lang][key];
+});
+}
+</script>
+</body>
+</html>

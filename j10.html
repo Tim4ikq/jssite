@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 350px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+h2 {
+margin-bottom: 20px;
+color: #333;
+}
+input[type="text"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Пошук підрядка в рядку</h2>
+<input type="text" id="mainText" placeholder="Введіть текст">
+<input type="text" id="searchText" placeholder="Що шукаємо?">
+<button onclick="findSubstring()">Знайти</button>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+      /*
+    let str = "у дворі трава на траві дрова";
+alert(str.substring(2,6) ); // «двор»
+alert(str.substr(2,6)); // «дворі »
+alert(str.slice(2,-6));
+*/
+</script>
+<script>
+    /*
+function capitalizeFirst(str) {
+  if (!str) return "";
+  return str[0].toUpperCase() + str.slice(1);
+}
+let text = prompt("Введіть текст:");
+let result = capitalizeFirst(text);
+alert(result);
+*/
+</script>
+<script>
+/*
+function isSpam(text) {
+text = text.toLowerCase();
+return text.includes("безкоштовно") || text.includes("гарантія");
+}
+let message = prompt("Введіть текст:");
+alert(isSpam(message));
+*/
+</script>
+<script>
+function findSubstring() {
+let text = document.getElementById("mainText").value;
+let find = document.getElementById("searchText").value;
+let resultDiv = document.getElementById("result");
+resultDiv.textContent = "";
+if (!text || !find) {
+resultDiv.textContent = "Введіть обидва поля!";
+return;
+}
+let pos = 0;
+let count = 0;
+while(true){
+let foundPos = text.indexOf(find, pos);
+if(foundPos === -1) break;
+resultDiv.textContent += "Знайдено на позиції: " + foundPos + "\n";
+pos = foundPos + 1;
+count++;
+}
+if(count === 0) resultDiv.textContent = "Підрядок не знайдено.";
+}
+</script>
+</body>
+</html>

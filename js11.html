@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+input[type="number"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+white-space: pre-line;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+<h2>Генератор компліментів</h2>
+<input type="number" id="numCompliments" placeholder="Скільки компліментів?">
+<button onclick="generateCompliments()">Створити компліменти</button>
+<div id="result" class="result"></div>
+</div>
+<script>
+/*
+ let numbers = ["Нуль", "Один", "Два"]
+alert(numbers [0] ); // Нуль
+alert(numbers [1] ); // Один
+alert(numbers [2] ); // Два
+umbers [2] = "не два"; // тепер ["Нуль", "Один", "не два"]
+alert(numbers);
+numbers [3] = "Три"; // тепер ["Нуль", "Один", "не два", "Три"] 
+alert(numbers);
+*/
+</script>
+<script>
+/*
+let colors = ["Жовтий", "Синій"];
+alert("Крок 1 - " + colors);
+colors.push("Червоний");
+alert("Крок 2 - " + colors);
+colors[colors.length - 2] = "Чорний";
+alert("Крок 3 - " + colors);
+colors.shift();
+alert("Крок 4 - " + colors);
+colors.unshift("Зелений", "Помаранчевий");
+alert("Крок 5 -  " + colors);
+alert("Результат -  " + colors);
+*/
+</script>
+<script>
+function generateCompliments() {
+let number = +document.getElementById("numCompliments").value;
+let colors = ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown", "black", "white"];
+let animals = ["cat", "dog", "elephant", "tiger", "lion", "giraffe", "zebra", "monkey", "kangaroo", "panda"];
+let compliments = ["smart", "creative", "strong", "brave", "helpful", "clever", "skilled", "focused","talented","reliable"];
+let resultDiv = document.getElementById("result");
+resultDiv.innerHTML = "";
+if (!number) {
+resultDiv.textContent = "Допобачення!";
+} else {
+for(let i=0; i<number; i++){
+let randColor = colors[Math.floor(Math.random() * colors.length)];
+let randAnimal = animals[Math.floor(Math.random() * animals.length)];
+let randCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+let p = document.createElement("p");
+p.style.color = randColor;
+p.style.fontSize = "20px";
+p.style.fontFamily = "cursive";
+p.textContent = `${i+1}) You are so ${randCompliment} as a ${randAnimal}`;
+resultDiv.appendChild(p);
+}
+}
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Парні числа в діапазоні</title>
+	<style>
+
+		body{
+			font-family: Arial;
+			background: #eef0ff;
+		}
+
+		div{
+			font-size: 40px; 
+			color: #2e7d32;
+			text-align: center;
+			padding-top: 30px;
+		}
+
+		/* Овальні форми */
+		.input-field{
+			width: 140px;
+			height: 55px;
+			font-size: 34px;
+			text-align: center;
+			border-radius: 25px;
+			border: 3px solid #7a5cff;
+			margin: 10px;
+			background: #ffffff;
+			transition: 0.2s;
+		}
+
+		.input-field:focus{
+			border-color: #b299ff;
+			box-shadow: 0 0 12px rgba(122, 92, 255, 0.5);
+		}
+
+		/* Кнопки */
+		.btn{
+			width: 260px;
+			height: 60px;
+			font-size: 32px;
+			color: white;
+			border: none;
+			border-radius: 20px;
+			margin-top: 20px;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+
+		.calc{
+			background: #6a5acd;
+		}
+		.calc:hover{
+			background: #5348c9;
+		}
+
+		.reset{
+			background: #ff5f7e;
+		}
+		.reset:hover{
+			background: #ff476c;
+		}
+
+		#result{
+			font-size: 30px;
+			color: #333;
+			margin-top: 20px;
+		}
+
+	</style>
+</head>
+<body>
+
+<div>
+	<p>Знайти всі парні числа в діапазоні</p>
+
+	<form name="rangeForm" action="javascript:getEven()">
+
+		Початок:  
+		<input class="input-field" name="start" type="text" value="1">
+
+		<br>
+
+		Кінець:  
+		<input class="input-field" name="end" type="text" value="20">
+
+		<br><br>
+
+		<input class="btn calc" type="submit" value="Показати парні">
+		<br>
+		<input class="btn reset" type="reset" value="Скинути">
+
+	</form>
+
+	<p id="result">Введіть межі діапазону</p>
+</div>
+
+<script>
+function getEven() {
+	let start = parseInt(document.rangeForm.start.value);
+	let end = parseInt(document.rangeForm.end.value);
+	let out = document.getElementById("result");
+
+	let result = "";
+
+	for (let i = start; i <= end; i++){
+		if (i % 2 === 0){
+			result += i + " ";
+		}
+	}
+
+	if (result === "") result = "У цьому діапазоні немає парних чисел";
+	out.innerHTML = result;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#f0f4f8,#d9e2ec);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding:40px;
+min-height:100vh;
+}
+.form-box{
+background:#ffffffee;
+padding:30px 40px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+width:450px;
+text-align:center;
+margin-bottom:25px;
+}
+input,select{
+width:90%;
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+border:2px solid #ccc;
+font-size:16px;
+}
+button{
+background:#7f8cfa;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+margin:8px;
+transition:.3s;
+}
+button:hover{
+background:#5d6efc;
+}
+canvas{
+display:block;
+margin:20px auto 0 auto;
+border:2px solid black;
+background:white;
+}
+</style>
+</head>
+<body>
+<div id="selectBox" class="form-box">
+<h2>Оберіть завдання</h2>
+<select id="taskSelector">
+<option value="" disabled selected>-- Оберіть завдання --</option>
+<option value="chess">Шахівниця</option>
+<option value="squares">Квадратики</option>
+</select>
+<button onclick="startTask()">Продовжити</button>
+</div>
+
+<div id="squareForm" class="form-box" style="display:none;">
+<h2>Кількість квадратів</h2>
+<input type="number" id="squareCount" placeholder="Введіть кількість квадратів" min="1">
+<button onclick="startSquares()">Старт!</button>
+</div>
+<script>
+/*
+let 
+c = document.getElementById("myCanvas");
+let cxt = c.getContext("2d");
+cxt.strokeStyle = "red";
+cxt.setLineDash([15,5]);
+cxt.strokeRect(40, 40, 100, 100);
+cxt.strokeStyle = "blue";
+cxt.setLineDash([2,5,6]);
+cxt.strokeRect(180, 40, 100, 100);
+cxt.strokeStyle = "green";
+cxt.setLineDash([2,2]);
+cxt.strokeRect(320, 40, 100, 100);
+cxt.setLineDash([]);
+cxt.strokeStyle = "#FF0000";
+cxt.lineWidth = 3;
+cxt.fillStyle = "rgba(0, 255, 0, 0.3)"; 
+
+let x = 15;
+let y = 15;
+for (let i = 0; i < 100; i++) {
+cxt.fillRect(x, y, 50, 50);
+cxt.strokeRect(x, y, 50, 50);
+x += 10;
+y += 10;
+}
+*/
+</script>
+<canvas id="canvas" width="600" height="600" style="display:none;"></canvas>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const selectBox=document.getElementById("selectBox");
+const squareForm=document.getElementById("squareForm");
+
+function startTask(){
+let val=document.getElementById("taskSelector").value;
+if(!val)return;
+selectBox.style.display="none";
+if(val==="chess") startChess();
+if(val==="squares") squareForm.style.display="block";
+}
+
+function startChess(){
+canvas.style.display="block";
+const size=canvas.width/8;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+for(let r=0;r<8;r++){
+for(let c=0;c<8;c++){
+ctx.fillStyle=(r+c)%2===0?"white":"black";
+ctx.fillRect(c*size,r*size,size,size);
+}
+}
+}
+function startSquares(){
+let count=parseInt(document.getElementById("squareCount").value);
+if(isNaN(count)||count<=0) return;
+squareForm.style.display="none";
+canvas.style.display="block";
+let squares=[];
+for(let i=0;i<count;i++){
+let size=30;
+squares.push({
+x:Math.random()*(canvas.width-size),
+y:Math.random()*(canvas.height-size),
+dx:2+Math.random()*2,
+dy:2+Math.random()*2,
+size:size,
+color:randomColor()
+});
+}
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+for(const s of squares){
+s.x+=s.dx;
+s.y+=s.dy;
+if(s.x<=0) s.x=0,s.dx*=-1;
+if(s.y<=0) s.y=0,s.dy*=-1;
+if(s.x+s.size>=canvas.width) s.x=canvas.width-s.size,s.dx*=-1;
+if(s.y+s.size>=canvas.height) s.y=canvas.height-s.size,s.dy*=-1;
+ctx.fillStyle=s.color;
+ctx.strokeStyle="black";
+ctx.fillRect(s.x,s.y,s.size,s.size);
+ctx.strokeRect(s.x,s.y,s.size,s.size);
+}
+requestAnimationFrame(animate);
+}
+animate();
+}
+function randomColor(){
+return `rgb(${rnd()},${rnd()},${rnd()})`;
+}
+function rnd(){
+return Math.floor(Math.random()*256);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 350px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+h2 {
+margin-bottom: 20px;
+color: #333;
+}
+input[type="text"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2> Ми вивчаємо JavaScript</h2>
+<input type="text" id="userInput" placeholder="Ваше ім'я">
+<input type="text" id="userNameInput" placeholder="Інше ім'я">
+<input type="text" id="ourPlaneInput" placeholder="Назва планети">
+<button onclick="showResults()">Показати</button>
+<div class="result" id="result"></div>
+</div>
+    </style>
+</head>
+<body>
+   
+    <script>
+      function showResults(){
+let user = document.getElementById("userInput").value;
+let userName = document.getElementById("userNameInput").value;
+let ourPlaneName = document.getElementById("ourPlaneInput").value;
+let resultDiv = document.getElementById("result");
+
+resultDiv.innerHTML = "";
+if(user) resultDiv.innerHTML += `<p class="p1">${user}</p>`;
+if(userName) resultDiv.innerHTML += `<p class="p2">${userName}</p>`;
+if(ourPlaneName) resultDiv.innerHTML += `<p class="p2">${ourPlaneName}</p>`;
+}
+</script>
+    </script>
+</body>
+</html>

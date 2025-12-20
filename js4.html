@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS4</title>
+</head>
+<body>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f0f4f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+.form-container{
+background:#fff;
+padding:30px 40px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+width:350px;
+text-align:center;
+}
+input[type=number]{
+width:100%;
+padding:12px;
+border:2px solid #ccc;
+border-radius:12px;
+margin-bottom:15px;
+font-size:16px;
+outline:none;
+}
+input[type=number]:focus{
+border-color:#7f8cfa;
+box-shadow:0 0 10px rgba(127,140,250,0.3);
+}
+button{
+background:#7f8cfa;
+color:#fff;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+button:hover{
+background:#5d6efc;
+transform:translateY(-2px);
+}
+.result{
+margin-top:15px;
+color:#333;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div id="step1" class="form-container">
+<h2>Загадайте число від 1 до 50</h2>
+<input type="number" id="secretInput" placeholder="Введіть число">
+<button onclick="setSecret()">Зберегти</button>
+</div>
+<div id="step2" class="form-container" style="display:none;">
+<h2>Відгадайте число від 1 до 50</h2>
+<input type="number" id="guessInput" placeholder="Спробуйте відгадати">
+<button onclick="guessNumber()">Перевірити</button>
+<div id="result" class="result"></div>
+</div>
+<script>
+/*
+S = (a+b) * c;
+if (s > 300) {
+ alert("Забагато");
+} else if (s < 300) {
+ alert("Замало")
+}
+else {
+ alert("result 300");
+}
+ */
+/*
+let a = +prompt('Введіть коефіцієнт a', 1);
+let b = +prompt('Введіть коефіцієнт b', 2);
+let c = +prompt('Введіть коефіцієнт c', -3);
+let D=b*b-4*a*c;
+if(D>0){
+let x1=(-b+Math.sqrt(D))/2*a;
+let x2=(-b+Math.sqrt(D))/2*a;
+document.write(рівняння має 2 корені x<sub>1</sub>=${x1} x<sub>2</sub>=${x2})
+} else if (D==0){
+let x=-b/2*a;
+document.write(рівняння має 1 корінь x=${x})
+}else {
+ document.write(рівняння коренів немає)
+}
+ */
+/*
+let correctLogin = "ПК";       
+let correctPassword = "0510"; 
+let login = prompt("Введіть логін користувача:");
+
+if (login == null) {
+alert("Вхід скасований");
+} else if (login == correctLogin) {
+let password = prompt("Введіть пароль:");
+
+if (password == null) {
+ alert("Вхід скасований");
+ } else if (password == correctPassword) {
+ alert("Ласкаво просимо!");
+} else {
+alert("Пароль невірний!");
+}
+} else {
+alert("Користувач невизначений");
+}
+*/
+let secretNumber;
+function setSecret(){
+let val=Number(document.getElementById("secretInput").value);
+if(!val||val<1||val>50){alert("Введіть число від 1 до 50");return;}
+secretNumber=val;
+document.getElementById("step1").style.display="none";
+document.getElementById("step2").style.display="block";
+}
+function guessNumber(){
+let guess=Number(document.getElementById("guessInput").value);
+let resultDiv=document.getElementById("result");
+if(!guess||guess<1||guess>50){resultDiv.textContent="Введіть число від 1 до 50";return;}
+if(guess>secretNumber){resultDiv.textContent="Загадане число менше";}
+else if(guess<secretNumber){resultDiv.textContent="Загадане число більше";}
+else{resultDiv.textContent="Ви вгадали!";}
+}
+</script>
+</body>
+</html>

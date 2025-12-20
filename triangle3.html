@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+input[type="number"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+white-space: pre-line;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Трикутник</h2>
+<input type="number" id="sideA" placeholder="Сторона a" step="any">
+<input type="number" id="sideB" placeholder="Сторона b" step="any">
+<input type="number" id="sideC" placeholder="Сторона c" step="any">
+<button onclick="calculateTriangle()">Обчислити</button>
+<div class="result" id="result"></div>
+</div>
+<script>
+function calculateTriangle() {
+let a = parseFloat(document.getElementById("sideA").value);
+let b = parseFloat(document.getElementById("sideB").value);
+let c = parseFloat(document.getElementById("sideC").value);
+let resultDiv = document.getElementById("result");
+resultDiv.innerHTML = "";
+if(a <= 0 || b <= 0 || c <= 0 || isNaN(a) || isNaN(b) || isNaN(c)){
+resultDiv.innerHTML = "<p>Будь ласка, введіть правильні числа для всіх сторін!</p>";
+return;
+}
+if(a + b > c && a + c > b && b + c > a){
+let P = a + b + c;
+let p = P / 2;
+let S = Math.sqrt(p*(p-a)*(p-b)*(p-c));
+resultDiv.innerHTML += `<p>Периметр трикутника: ${P}</p>`;
+resultDiv.innerHTML += `<p>Площа трикутника: ${S.toFixed(2)}</p>`;
+} else {
+resultDiv.innerHTML = `<p>Трикутник зі сторонами a=${a}, b=${b}, c=${c} не існує!</p>`;
+}
+}
+</script>
+</body>
+</html>

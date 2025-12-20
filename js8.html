@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+box-sizing: border-box;
+}
+.form-container {
+background: rgba(255, 255, 255, 0.95);
+padding: 30px 40px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+width: 400px;
+text-align: center;
+animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+input[type="number"] {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid #ccc;
+border-radius: 12px;
+outline: none;
+transition: all 0.3s ease;
+font-size: 16px;
+margin-bottom: 20px;
+}
+input:focus {
+border-color: #7f8cfa;
+box-shadow: 0 0 10px rgba(127,140,250,0.3);
+}
+button {
+background-color: #7f8cfa;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover {
+background-color: #5d6efc;
+transform: translateY(-2px);
+}
+.result {
+margin-top: 15px;
+color: #333;
+font-size: 16px;
+font-weight: bold;
+white-space: pre-line;
+}
+</style>
+<div class="form-container">
+<h2>Обчислення факторіалу</h2>
+<input id="num" type="number" placeholder="Введіть число...">
+<button onclick="calcFactorial()">Обчислити</button>
+<div id="result" class="result"></div>
+</div>
+<script>
+/*
+function checkSum(sum) {
+  if (sum > 1000) {
+    return true;
+  } else {
+    return confirm('Для знижки потрібно більше товарів. Продовжимо?');
+  }
+}
+let sum = +prompt('Вкажіть суму покупки?');
+if (checkSum(sum)) {
+  alert('Знижка!');
+} else {
+  alert('Без знижки.');
+}
+*/
+
+/*
+function max(a, b) {
+    if (a > b) return a;
+    return b;
+}
+alert(max(45, 32));
+alert(max(101, 150));
+*/
+</script>
+<script>
+function calcFactorial() {
+let n = +document.getElementById("num").value;
+let output = document.getElementById("result");
+if (n < 0 || isNaN(n)) {
+ output.innerHTML = "Введіть додатнє число!";
+return;
+ }
+let result = 1;
+for (let i = 2; i <= n; i++) {
+ result *= i;
+}
+output.innerHTML = "✔ Факторіал числа " + n + " = " + result;
+}
+</script>
+</body>
+</html>
